@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ORO Café | کافه اُرو</title>
+<meta name="description" content="قهوه‌ای که جاری می‌شه. قهوه‌ی تخصصی و شیرینی دست‌ساز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+/* ============ توکن‌ها ============ */
+:root{
+  --esp:#120b07; --mocha:#24160d; --cara:#d69a5d; --cara2:#f0c48a; --cream:#f3e7d3; --milk:#fff8ec; --ink:#2a1a10; --deep:#9a5a26;
+  --f:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; --fl:"Fraunces",Georgia,serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+  color-scheme:dark; box-sizing:border-box; padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--esp);color:var(--cream);font:300 1.05rem/1.95 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cara2);outline-offset:4px;border-radius:12px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{position:relative}
+.tag{display:inline-block;font:italic 300 1rem/1 var(--fl);letter-spacing:.3em;text-transform:uppercase;color:var(--cara);margin:0 0 1.2rem;direction:ltr}
+h2{margin:0 0 1.2rem;font-weight:800;font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.2;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.9em;border-radius:999px;border:1px solid rgba(240,196,138,.5);font-weight:500;font-size:.98rem;transition:transform .5s var(--ease),background .4s,color .4s,box-shadow .5s}
+.pill:hover{transform:translateY(-3px) scale(1.03);background:rgba(240,196,138,.14);box-shadow:0 14px 40px -12px rgba(214,154,93,.6)}
+.pill.fill{background:linear-gradient(120deg,var(--cara),var(--cara2));color:var(--esp);border-color:transparent;font-weight:800}
+.pill.fill:hover{background:linear-gradient(120deg,var(--cara2),var(--milk))}
+
+/* ============ موج‌های بین بخش‌ها ============ */
+.wv{position:absolute;left:0;right:0;top:0;height:clamp(40px,7vw,96px);transform:translateY(-99%);overflow:hidden;pointer-events:none;z-index:2}
+.wv svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:wave 20s linear infinite}
+.wv path{fill:var(--c)}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+/* ============ ناوبری شناور ============ */
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:40;width:min(980px,92vw);transition:top .5s var(--ease)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(24,14,8,.55);border:1px solid rgba(240,196,138,.18);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.brand{font:300 1.6rem/1 var(--fl);letter-spacing:.3em;direction:ltr;color:var(--milk)}.brand b{font-weight:300;color:var(--cara2)}
+.links{display:flex;gap:1.8rem}.links a{font-size:.95rem;color:rgba(243,231,211,.7);transition:color .3s}.links a:hover{color:var(--milk)}
+.nav .pill{padding:.7em 1.5em;font-size:.9rem}
+@media (max-width:760px){.links{display:none}}
+
+/* ============ هیرو با مایع زنده ============ */
+.hero{min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:130px 0 150px;background:var(--esp)}
+#fluid{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(10,6,4,.7) 100%)}
+.hero .wrap{position:relative;z-index:3}
+.chip{display:inline-flex;align-items:center;gap:.7em;padding:.5em 1.2em;border-radius:999px;background:rgba(18,11,7,.5);border:1px solid rgba(240,196,138,.3);font-size:.88rem;margin-bottom:1.6rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 0 rgba(123,216,143,.6);animation:ping 2.4s infinite}
+@keyframes ping{to{box-shadow:0 0 0 12px rgba(123,216,143,0)}}
+.hero h1{margin:0;font-weight:800;font-size:clamp(3.2rem,11vw,9rem);line-height:1.04;letter-spacing:-.03em;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero h1 span{display:block;background:linear-gradient(100deg,var(--cream) 10%,var(--cara2) 45%,var(--cream) 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite;text-shadow:none}
+@keyframes shine{to{background-position:-220% 0}}
+.hero p.lead{max-width:28em;margin:1.6rem 0 2.2rem;font-size:clamp(1.05rem,2.2vw,1.3rem);color:rgba(243,231,211,.85)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mq{position:absolute;left:0;right:0;bottom:34px;z-index:3;overflow:hidden;direction:ltr;white-space:nowrap;pointer-events:none}
+.mq div{display:inline-block;animation:mq 34s linear infinite;font:italic 300 clamp(2rem,6vw,4.4rem)/1.2 var(--fl);color:transparent;-webkit-text-stroke:1px rgba(240,196,138,.55)}
+.mq span{margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ داستان (روی زمینه‌ی کرم) ============ */
+.story{background:var(--cream);color:var(--ink);padding:clamp(100px,13vw,190px) 0 clamp(90px,12vw,170px);--c:var(--cream)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,120px);align-items:center}
+.story .tag{color:var(--deep)}
+.story p{margin:0 0 1.1rem;color:#5a4332}
+.blob{position:relative;aspect-ratio:1;width:100%;max-width:480px;margin-inline:auto;background:radial-gradient(circle at 38% 34%,#f6d9a6,#c98a4e 45%,#4a2a14 100%);border-radius:62% 38% 54% 46%/48% 56% 44% 52%;animation:morph 14s ease-in-out infinite;box-shadow:0 40px 90px -30px rgba(90,50,20,.55)}
+.blob::after{content:"";position:absolute;inset:14%;border-radius:inherit;border:1px solid rgba(255,248,236,.45);animation:morph 14s ease-in-out infinite reverse}
+@keyframes morph{50%{border-radius:42% 58% 38% 62%/58% 42% 60% 40%;transform:rotate(6deg)}}
+.stat{position:absolute;padding:.7em 1.3em;border-radius:999px;background:var(--milk);color:var(--ink);box-shadow:0 18px 40px -16px rgba(60,30,10,.5);font-weight:500;font-size:.92rem;line-height:1.5;animation:bob 6s ease-in-out infinite}
+.stat b{font:300 1.7rem/1 var(--fl);color:var(--deep);margin-left:.4em}
+.s1{top:8%;right:-2%}.s2{bottom:14%;left:-3%;animation-delay:-2s}.s3{bottom:-2%;right:12%;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (max-width:820px){.story .wrap{grid-template-columns:1fr}.blob{max-width:340px}.s1{right:0}.s2{left:0}}
+
+/* ============ منو: کارت‌های کشویی ============ */
+.menu{background:var(--mocha);padding:clamp(100px,13vw,180px) 0 clamp(80px,10vw,140px);--c:var(--mocha)}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:2.4rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:.6em 1.4em;border-radius:999px;border:1px solid rgba(240,196,138,.3);background:none;font-size:.95rem;transition:all .4s var(--ease)}
+.chips button[aria-pressed="true"]{background:var(--cara2);color:var(--esp);border-color:transparent;font-weight:500}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4vw 40px;margin:0 -4vw;scrollbar-width:none;cursor:grab;user-select:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(310px,78vw);scroll-snap-align:start;min-height:340px;padding:28px;border-radius:30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(circle at 85% 0,hsla(var(--h),75%,58%,.5),transparent 58%),linear-gradient(165deg,#33200f,#190f08);border:1px solid rgba(240,196,138,.14);
+  transition:transform .6s var(--ease),border-color .4s,box-shadow .6s;animation:up .8s var(--ease) both;animation-delay:calc(var(--i)*.06s)}
+.card:hover{transform:translateY(-10px) rotate(-.8deg);border-color:rgba(240,196,138,.5);box-shadow:0 30px 60px -24px rgba(214,154,93,.45)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.card small{font:italic 300 .95rem/1 var(--fl);letter-spacing:.2em;color:var(--cara2);direction:ltr;text-align:right}
+.card h3{margin:.6rem 0 .3rem;font-size:1.6rem;font-weight:800;line-height:1.3}
+.card p{margin:0;font-size:.95rem;color:rgba(243,231,211,.7);line-height:1.8}
+.card .pr{font:300 2.4rem/1 var(--fl);color:var(--milk)}.card .pr i{font:300 .85rem/1 var(--f);font-style:normal;color:var(--cara);margin-right:.4em}
+.ar{display:flex;gap:10px}.ar button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(240,196,138,.4);background:none;font-size:1.3rem;transition:all .4s var(--ease)}
+.ar button:hover{background:var(--cara2);color:var(--esp);transform:scale(1.08)}
+
+/* ============ آیین دم‌آوری ============ */
+.rit{background:var(--esp);padding:clamp(100px,13vw,180px) 0;--c:var(--esp);overflow:hidden}
+.rit .head{text-align:center;max-width:30em;margin:0 auto 4rem}
+.steps{position:relative;display:grid;gap:clamp(40px,7vw,90px)}
+.steps svg{position:absolute;left:50%;top:0;translate:-50% 0;width:min(34vw,300px);height:100%}
+.steps path{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round}
+.steps path.bg{stroke:rgba(240,196,138,.12);stroke-width:2}
+.step{position:relative;width:calc(50% - 40px);padding:26px 28px;border-radius:28px;background:rgba(255,248,236,.05);border:1px solid rgba(240,196,138,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.step:nth-of-type(even){margin-right:auto}.step:nth-of-type(odd){margin-left:auto}
+.step b{display:block;font:300 3.2rem/1 var(--fl);color:var(--cara)}
+.step h3{margin:.4rem 0;font-size:1.5rem;font-weight:800}.step p{margin:0;color:rgba(243,231,211,.72)}
+@media (max-width:820px){.steps svg{display:none}.step{width:100%}}
+
+/* ============ مراجعه ============ */
+.visit{background:linear-gradient(160deg,#3a2314,#1a0f09 70%);padding:clamp(100px,13vw,180px) 0 70px;--c:#3a2314;text-align:center}
+.visit h2{font-size:clamp(2.6rem,8vw,6.4rem)}
+.visit h2 span{background:linear-gradient(100deg,var(--cara),var(--cara2),var(--cara));-webkit-background-clip:text;background-clip:text;color:transparent}
+.info{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:2.4rem 0}
+.info div{padding:1.1rem 1.8rem;border-radius:26px;background:rgba(255,248,236,.06);border:1px solid rgba(240,196,138,.18);min-width:210px}
+.info small{display:block;font:italic 300 .9rem/1 var(--fl);letter-spacing:.24em;color:var(--cara);margin-bottom:.5rem;direction:ltr;text-transform:uppercase}
+.info b{font-weight:500}
+footer{margin-top:80px;padding-top:30px;border-top:1px solid rgba(240,196,138,.16);color:rgba(243,231,211,.55);font-size:.88rem}
+
+/* ============ مکان‌نمای نرم و ظاهر شدن ============ */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(240,196,138,.9);mix-blend-mode:difference;pointer-events:none;z-index:99;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease);display:none}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}
+@media (hover:hover) and (pointer:fine){.cur{display:block}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.rv{opacity:1;transform:none}.cur{display:none!important}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+
+<header class="nav"><div class="in">
+  <a class="brand" href="#top" aria-label="ORO Café">OR<b>O</b></a>
+  <nav class="links" aria-label="منو"><a href="#story">داستان</a><a href="#menu">منو</a><a href="#ritual">آیین</a><a href="#visit">تماس</a></nav>
+  <a class="pill fill" href="#visit">رزرو میز</a>
+</div></header>
+
+<main id="top">
+<!-- ============ هیرو ============ -->
+<section class="hero">
+  <canvas id="fluid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="chip rv"><i></i>امروز تا ۲۳:۰۰ باز هستیم</div>
+    <h1 class="rv" style="--d:.1s">قهوه‌ای که<span>جاری می‌شه</span></h1>
+    <p class="lead rv" style="--d:.25s">از دانه تا فنجان، یک موج نرم از طعم. قهوه‌ی تخصصی، شیرینی دست‌ساز و جایی که وقت آهسته‌تر می‌گذره.</p>
+    <div class="cta rv" style="--d:.4s"><a class="pill fill" href="#menu">منو رو ببین</a><a class="pill" href="#visit">رزرو میز</a></div>
+  </div>
+  <div class="mq" aria-hidden="true"><div><span>Espresso</span><span>·</span><span>Filter</span><span>·</span><span>Cold Brew</span><span>·</span><span>Pastry</span><span>·</span><span>Espresso</span><span>·</span><span>Filter</span><span>·</span><span>Cold Brew</span><span>·</span><span>Pastry</span><span>·</span></div></div>
+</section>
+
+<!-- ============ داستان ============ -->
+<section class="story" id="story">
+  <div class="wv"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60C1680 0 1920 0 2160 60S2640 120 2880 60V120H0Z"/></svg></div>
+  <div class="wrap">
+    <div>
+      <p class="tag rv">Our Story</p>
+      <h2 class="rv">از دانه تا موج،<br>همه‌چیز دست‌ساز</h2>
+      <p class="rv">ما دانه‌ها رو مستقیم از کشاورزان انتخاب می‌کنیم و هر هفته همین‌جا برشته می‌کنیم. بعد باریستاها با حوصله، هر فنجان رو مثل یک اجرای کوچیک می‌سازن.</p>
+      <p class="rv">این متن نمونه‌ست؛ می‌تونی با داستان واقعی کافه‌ات عوضش کنی.</p>
+    </div>
+    <div class="blob rv"><div class="stat s1"><b>۳</b>تک‌خاستگاه</div><div class="stat s2"><b>۱۲</b>دقیقه برشته‌کاری</div><div class="stat s3"><b>۱۰۰٪</b>دست‌ساز</div></div>
+  </div>
+</section>
+
+<!-- ============ منو ============ -->
+<section class="menu" id="menu">
+  <div class="wv"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60C1680 0 1920 0 2160 60S2640 120 2880 60V120H0Z"/></svg></div>
+  <div class="wrap">
+    <div class="mh">
+      <div><p class="tag rv">The Menu</p><h2 class="rv" style="margin:0">منوی امروز</h2></div>
+      <div class="chips rv" id="chips" role="group" aria-label="دسته‌بندی"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="rail" id="rail" tabindex="0" aria-label="لیست منو؛ بکش تا بیشتر ببینی"></div>
+    <div class="mh" style="margin:0;justify-content:space-between"><p style="margin:0;color:rgba(243,231,211,.55);font-size:.88rem">قیمت‌ها به تومان و نمونه هستند · بکش یا با دکمه‌ها جلو برو</p><div class="ar"><button id="nx" type="button" aria-label="بعدی">→</button><button id="pv" type="button" aria-label="قبلی">←</button></div></div>
+  </div>
+</section>
+
+<!-- ============ آیین ============ -->
+<section class="rit" id="ritual">
+  <div class="wv"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60C1680 0 1920 0 2160 60S2640 120 2880 60V120H0Z"/></svg></div>
+  <div class="wrap">
+    <div class="head"><p class="tag rv">The Ritual</p><h2 class="rv">سه قدمِ یک فنجانِ خوب</h2></div>
+    <div class="steps" id="steps">
+      <svg viewBox="0 0 300 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c48a"/><stop offset="1" stop-color="#d69a5d"/></linearGradient></defs><path class="bg" d="M150 0C20 150 280 300 150 450S20 750 150 900"/><path id="thread" d="M150 0C20 150 280 300 150 450S20 750 150 900"/></svg>
+      <div class="step rv"><b>۰۱</b><h3>آسیاب تازه</h3><p>دانه درست لحظه‌ی دم‌آوری آسیاب می‌شه تا عطرش حفظ بشه.</p></div>
+      <div class="step rv"><b>۰۲</b><h3>دم‌آوری آرام</h3><p>آب ۹۳ درجه، زمان دقیق و حوصله‌ی کافی؛ همین.</p></div>
+      <div class="step rv"><b>۰۳</b><h3>سرو با حال خوب</h3><p>فنجان گرم، لبخند و یه شیرینی کوچیک کنارش.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ تماس ============ -->
+<section class="visit" id="visit">
+  <div class="wv"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60C1680 0 1920 0 2160 60S2640 120 2880 60V120H0Z"/></svg></div>
+  <div class="wrap">
+    <p class="tag rv">Visit Us</p>
+    <h2 class="rv">یه فنجون <span>وقت</span> داری؟</h2>
+    <div class="info rv">
+      <div><small>Hours</small><b>شنبه تا چهارشنبه ۸ تا ۲۳</b><br><b>پنجشنبه و جمعه ۹ تا ۰۱</b></div>
+      <div><small>Address</small><b>تهران، خیابان نمونه، پلاک ۱۲</b><br><span style="color:rgba(243,231,211,.6)">(آدرس نمونه)</span></div>
+      <div><small>Phone</small><b dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</b></div>
+    </div>
+    <a class="pill fill rv" href="tel:+982100000000">تماس برای رزرو</a>
+    <footer><span dir="ltr">© <span id="yr">2026</span> ORO Café</span> · قهوه‌ی تخصصی و شیرینی دست‌ساز</footer>
+  </div>
+</section>
+</main>
+
+<script>
+/* ============ داده‌ی منو (برای ویرایش، فقط همین بخش را عوض کن) ============ */
+const MENU = [
+  ['قهوه','Espresso','اسپرسو دوبل','شات غلیظ از دانه‌ی ۱۰۰٪ عربیکا','۸۵٬۰۰۰',28],
+  ['قهوه','Flat White','فلت‌وایت ابریشمی','اسپرسو با شیر مخملی و کف نازک','۱۱۰٬۰۰۰',32],
+  ['قهوه','Golden Latte','لاته طلایی','عسل، زعفران و اسپرسو','۱۳۵٬۰۰۰',40],
+  ['قهوه','V60','ورتیکال V60','تک‌خاستگاه با دم‌آوری دستی','۱۵۵٬۰۰۰',24],
+  ['قهوه','Mocha','موکای شکلات تلخ','کاکائوی تلخ با شیر بخارداده','۱۳۰٬۰۰۰',20],
+  ['سرد','Cold Brew','کلدبرو ۱۸ ساعته','نرم، شیرین طبیعی و کم‌اسید','۱۲۰٬۰۰۰',200],
+  ['سرد','Espresso Tonic','اسپرسو تونیک','اسپرسو، تونیک و پوست پرتقال','۱۲۵٬۰۰۰',36],
+  ['سرد','Rose Lemonade','لیموناد گل‌سرخ','لیمو، گل‌سرخ و نعنا','۹۵٬۰۰۰',350],
+  ['شیرینی','Croissant','کروسان کره‌ای','لایه‌لایه و تازه از فر','۹۰٬۰۰۰',38],
+  ['شیرینی','Tiramisu','تیرامیسو','مسکارپونه، قهوه و کاکائو','۱۴۰٬۰۰۰',30],
+  ['شیرینی','Cheesecake','چیزکیک سن‌سباستین','سوخته و کرمی','۱۵۰٬۰۰۰',45]
+];
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ ۱. مایع زنده‌ی هیرو: میدان توپ‌ها با رنگ قهوه و شیر ============ */
+  const cv = $('fluid'), cx = cv.getContext('2d'), hero = cv.parentElement;
+  let w, h, img, px32, SC;
+  const lut = new Uint32Array(256);
+  (function(){                                   // پالت: رنگ پس‌زمینه ← لبه‌ی طلایی ← داخل موکا
+    const st = [[0,18,11,7],[.30,30,18,11],[.42,70,42,22],[.47,235,186,118],[.52,150,95,50],[.62,104,62,33],[1,62,36,19]];
+    for(let i=0; i<256; i++){
+      const v = i/255; let k = 0; while(k < st.length-2 && v > st[k+1][0]) k++;
+      const a = st[k], b = st[k+1], u = Math.min(1, Math.max(0, (v-a[0])/(b[0]-a[0])));
+      lut[i] = 255<<24 | ((a[3]+(b[3]-a[3])*u)|0)<<16 | ((a[2]+(b[2]-a[2])*u)|0)<<8 | ((a[1]+(b[1]-a[1])*u)|0);
+    }
+  })();
+  const B = Array.from({length:7}, (_, i) => ({sx:.00022+i*.00007, sy:.0003+i*.00005, px:i*1.7, py:i*2.3, r:.2+((i*37)%10)/60}));
+  const m = {x:.5, y:.5, tx:.5, ty:.5, on:false, pulse:0};
+  function size(){
+    SC = innerWidth < 700 ? 7 : 5;
+    w = Math.ceil(innerWidth/SC); h = Math.ceil(hero.clientHeight/SC);
+    cv.width = w; cv.height = h; img = cx.createImageData(w, h); px32 = new Uint32Array(img.data.buffer);
+  }
+  function fluid(t){
+    const s = Math.min(w, h), N = B.length + 1, bx = new Float32Array(N), by = new Float32Array(N), r2 = new Float32Array(N);
+    const sc = (window.scrollY||0)*.0016;
+    B.forEach((b, i) => { bx[i] = (.5 + .36*Math.sin(t*b.sx + b.px + sc))*w; by[i] = (.5 + .3*Math.cos(t*b.sy + b.py - sc))*h; r2[i] = (b.r*s)*(b.r*s); });
+    m.x += (m.tx - m.x)*.07; m.y += (m.ty - m.y)*.07; m.pulse *= .94;
+    const j = N-1; bx[j] = m.x*w; by[j] = m.y*h; const pr = (m.on ? .2 : .12)*s*(1 + m.pulse); r2[j] = pr*pr;
+    for(let y=0, o=0; y<h; y++){
+      for(let x=0; x<w; x++, o++){
+        let f = 0;
+        for(let k=0; k<N; k++){ const dx = x-bx[k], dy = y-by[k]; f += r2[k]/(dx*dx + dy*dy + 1); }
+        const v = f*.45; px32[o] = lut[v > 1 ? 255 : (v*255)|0];
+      }
+    }
+    cx.putImageData(img, 0, 0);
+  }
+  size(); addEventListener('resize', size);
+  let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(hero);
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); m.tx = (e.clientX-r.left)/r.width; m.ty = (e.clientY-r.top)/r.height; m.on = true; });
+  hero.addEventListener('pointerleave', () => { m.on = false; });
+  hero.addEventListener('pointerdown', () => { m.pulse = 1.1; });
+  (function loop(t){ if(vis && !document.hidden) fluid(reduce ? 4000 : t); if(!reduce) requestAnimationFrame(loop); })(0);
+  if(reduce) fluid(4000);
+
+  /* ============ ۲. منو: فیلتر، کشیدن و دکمه‌ها ============ */
+  const rail = $('rail'), chips = $('chips'); const cats = ['همه', ...new Set(MENU.map(x => x[0]))];
+  function draw(c){
+    [...chips.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+    rail.innerHTML = MENU.filter(x => c === 'همه' || x[0] === c).map((x, i) =>
+      `<article class="card" style="--h:${x[5]};--i:${i}"><div><small>${x[1]}</small><h3>${x[2]}</h3><p>${x[3]}</p></div><div class="pr">${x[4]}<i>تومان</i></div></article>`).join('');
+    rail.scrollTo({left:0});
+  }
+  chips.innerHTML = cats.map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if(b) draw(b.dataset.c); });
+  draw('همه');
+  const step = () => rail.firstElementChild ? rail.firstElementChild.offsetWidth + 18 : 300;
+  $('nx').addEventListener('click', () => rail.scrollBy({left:-step(), behavior:'smooth'}));
+  $('pv').addEventListener('click', () => rail.scrollBy({left:step(), behavior:'smooth'}));
+  let dr = null;
+  rail.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse'){ dr = {x:e.clientX, s:rail.scrollLeft}; rail.classList.add('drag'); } });
+  addEventListener('pointermove', e => { if(dr) rail.scrollLeft = dr.s - (e.clientX - dr.x); });
+  addEventListener('pointerup', () => { dr = null; rail.classList.remove('drag'); });
+
+  /* ============ ۳. خط آیین دم‌آوری: با اسکرول کشیده می‌شه ============ */
+  const th = $('thread'), box = $('steps'); let L = 1500; try{ L = th.getTotalLength() || 1500; }catch(e){}
+  th.style.strokeDasharray = L; th.style.strokeDashoffset = L;
+  function prog(){
+    const r = box.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight*.75 - r.top)/r.height));
+    th.style.strokeDashoffset = reduce ? 0 : L*(1-p);
+  }
+  addEventListener('scroll', prog, {passive:true}); addEventListener('resize', prog); prog();
+
+  /* ============ ۴. مکان‌نمای نرم و ظاهر شدن ============ */
+  const cur = $('cur');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
+    let cx2 = 0, cy2 = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.card')));
+    (function mv(){ cx2 += (tx-cx2)*.18; cy2 += (ty-cy2)*.18; cur.style.transform = `translate(${cx2}px,${cy2}px)`; requestAnimationFrame(mv); })();
+  }
+  const els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+  $('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
